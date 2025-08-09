@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundWave - Music Streaming</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h1>Shanu Music</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li class="nav-item active" data-view="home">
+                        <i class="fas fa-home"></i> 
+                        <span>Home</span>
+                    </li>
+                    <li class="nav-item" data-view="search">
+                        <i class="fas fa-search"></i> 
+                        <span>Search</span>
+                    </li>
+                    <li class="nav-item" data-view="library">
+                        <i class="fas fa-list"></i> 
+                        <span>Your Library</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="nav-divider"></div>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li class="nav-item">
+                        <i class="fas fa-plus"></i> 
+                        <span>Create Playlist</span>
+                    </li>
+                    <li class="nav-item">
+                        <i class="fas fa-heart"></i> 
+                        <span>Liked Songs</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="playlists">
+                <h3>Recently Played</h3>
+                <div class="playlist-item" data-playlist="chill-vibes">
+                    <div class="playlist-cover chill-vibes-cover">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <p>Chill Vibes</p>
+                        <span>25 songs</span>
+                    </div>
+                </div>
+                <div class="playlist-item" data-playlist="rock-classics">
+                    <div class="playlist-cover rock-cover">
+                        <i class="fas fa-guitar"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <p>Rock Classics</p>
+                        <span>18 songs</span>
+                    </div>
+                </div>
+                <div class="playlist-item" data-playlist="electronic">
+                    <div class="playlist-cover electronic-cover">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <p>Electronic Beats</p>
+                        <span>32 songs</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="backBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="nav-btn" id="forwardBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for songs, artists, or albums...">
+                </div>
+                <div class="user-menu">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Home View -->
+            <div id="homeView" class="view active">
+                <section class="hero">
+                    <div class="hero-content">
+                        <h2>Good evening</h2>
+                        <p>Let's find something amazing to listen to</p>
+                    </div>
+                    <div class="quick-picks">
+                        <div class="quick-pick-item" data-playlist="liked">
+                            <div class="quick-pick-cover liked-cover">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <span>Liked Songs</span>
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="quick-pick-item" data-playlist="recent">
+                            <div class="quick-pick-cover recent-cover">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <span>Recently Played</span>
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="quick-pick-item" data-playlist="discover">
+                            <div class="quick-pick-cover discover-cover">
+                                <i class="fas fa-compass"></i>
+                            </div>
+                            <span>Discover Weekly</span>
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="music-section">
+                    <div class="section-header">
+                        <h3>Popular Songs</h3>
+                        <button class="show-all">Show all</button>
+                    </div>
+                    
+                    <div class="song-list" id="songList">
+                        <!-- Songs will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <section class="music-section">
+                    <div class="section-header">
+                        <h3>Featured Albums</h3>
+                        <button class="show-all">Show all</button>
+                    </div>
+                    
+                    <div class="album-grid">
+                        <div class="album-card">
+                            <div class="album-cover midnight-cover">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <h4>Midnight Dreams</h4>
+                            <p>Various Artists</p>
+                            <button class="album-play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="album-card">
+                            <div class="album-cover electronic-album-cover">
+                                <i class="fas fa-wave-square"></i>
+                            </div>
+                            <h4>Electronic Waves</h4>
+                            <p>DJ Synthwave</p>
+                            <button class="album-play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="album-card">
+                            <div class="album-cover acoustic-cover">
+                                <i class="fas fa-guitar"></i>
+                            </div>
+                            <h4>Acoustic Sessions</h4>
+                            <p>Indie Folk</p>
+                            <button class="album-play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="album-card">
+                            <div class="album-cover urban-cover">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <h4>Urban Beats</h4>
+                            <p>Hip Hop Collective</p>
+                            <button class="album-play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Playlist View -->
+            <div id="playlistView" class="view">
+                <div class="playlist-header">
+                    <div class="playlist-cover-large" id="playlistCoverLarge">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="playlist-details">
+                        <span class="playlist-type">Playlist</span>
+                        <h1 id="playlistTitle">Chill Vibes</h1>
+                        <p id="playlistDescription">Perfect songs for relaxation and focus</p>
+                        <div class="playlist-meta">
+                            <span class="playlist-owner">Created by You</span>
+                            <span class="playlist-stats" id="playlistStats">25 songs, 1 hr 23 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="playlist-actions">
+                    <button class="play-all-btn" id="playAllBtn">
+                        <i class="fas fa-play"></i>
+                        Play
+                    </button>
+                    <button class="shuffle-all-btn" id="shuffleAllBtn">
+                        <i class="fas fa-random"></i>
+                        Shuffle
+                    </button>
+                    <button class="more-btn">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                </div>
+
+                <div class="playlist-songs">
+                    <div class="songs-header">
+                        <div class="song-number-header">#</div>
+                        <div class="song-title-header">Title</div>
+                        <div class="song-album-header">Album</div>
+                        <div class="song-date-header">Date added</div>
+                        <div class="song-duration-header">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="playlist-song-list" id="playlistSongList">
+                        <!-- Playlist songs will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Music Player -->
+        <footer class="music-player">
+            <div class="player-left">
+                <div class="current-song-cover" id="currentCover">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="current-song-info">
+                    <h4 id="currentTitle">Select a song</h4>
+                    <p id="currentArtist">Artist</p>
+                </div>
+                <button class="like-btn" id="likeBtn">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="player-center">
+                <div class="player-controls">
+                    <button class="control-btn" id="shuffleBtn">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="control-btn" id="prevBtn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn play-pause" id="playPauseBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="nextBtn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn" id="repeatBtn">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                
+                <div class="progress-bar">
+                    <span class="time" id="currentTime">0:00</span>
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress" id="progress"></div>
+                        <div class="progress-handle" id="progressHandle"></div>
+                    </div>
+                    <span class="time" id="duration">0:00</span>
+                </div>
+            </div>
+
+            <div class="player-right">
+                <button class="control-btn" id="queueBtn">
+                    <i class="fas fa-list"></i>
+                </button>
+                <button class="control-btn" id="devicesBtn">
+                    <i class="fas fa-desktop"></i>
+                </button>
+                <div class="volume-control">
+                    <button class="control-btn" id="volumeBtn">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <div class="volume-slider">
+                        <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                    </div>
+                </div>
+                <button class="control-btn fullscreen-btn" id="fullscreenBtn">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
